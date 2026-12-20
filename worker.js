@@ -23,7 +23,7 @@ export default {
     const form = new FormData();
     form.append("chat_id", chat);
     form.append("photo", new Blob([bytes], { type: "image/png" }), "signature.png");
-    form.append("caption", `💌 DIA JAWAB YES! ♡\n\nDia tanda tangan kontraknya.\nFirst date pilihannya: ${date || "(belum pilih)"}\n${time} WIB`);
+    form.append("caption", `💌 VENEZUELA JAWAB YES! ♡\n\nDia tanda tangan kontraknya.\nTanggal pilihannya: ${date || "(belum pilih)"}\n${time} WIB`);
 
     const r = await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, { method: "POST", body: form });
     return new Response(r.ok ? null : await r.text(), { status: r.ok ? 204 : 502 });
