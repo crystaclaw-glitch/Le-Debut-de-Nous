@@ -109,7 +109,7 @@ let lt=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||Date.now
 const HT=['Hello, you.','Still here. Still nervous.','Keep going, it gets better.','Good taste, tapping hearts.'];$('#ht').onclick=e=>{toast(HT[Math.random()*4|0]);add(e.clientX,e.clientY,14,6,['♥','✦'])};
 /* scratch card */
 function initSc(){const c=$('#sc'),r=c.getBoundingClientRect(),d=2;c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');
- const g=x.createLinearGradient(0,0,c.width,c.height);g.addColorStop(0,'#b9b4ad');g.addColorStop(.5,'#e4dfd8');g.addColorStop(1,'#a8a39c');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+ const g=x.createLinearGradient(0,0,c.width,c.height);g.addColorStop(0,'#b4b6ba');g.addColorStop(.5,'#dfe0e2');g.addColorStop(1,'#a3a5a9');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
  x.fillStyle='#4a4d52';x.font=`600 ${c.height*.13}px Montserrat`;x.textAlign='center';x.fillText('SCRATCH HERE ✦',c.width/2,c.height/2+c.height*.05);
  let dn=0,dw=0;const sc=e=>{const b=c.getBoundingClientRect();x.globalCompositeOperation='destination-out';x.beginPath();x.arc((e.clientX-b.left)*d,(e.clientY-b.top)*d,c.height*.11,0,6.28);x.fill()};
  c.onpointerdown=e=>{dw=1;c.setPointerCapture(e.pointerId);sc(e)};c.onpointermove=e=>{if(dw)sc(e)};
