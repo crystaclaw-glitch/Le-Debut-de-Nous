@@ -23,7 +23,7 @@ p{line-height:1.6;max-width:24em;font-size:.9em}
 .btn:hover{translate:0 -2px;box-shadow:0 0 0 4px #e4e5e755,0 10px 28px #0007}.btn[hidden],.btn:disabled{display:none}
 .btn.ghost{background:none;color:var(--cr);border:1px solid #e4e5e788;padding:.6em 1.2em}
 .bk{position:absolute;bottom:1em;left:1.2em;font-size:1.2em;opacity:.7;z-index:4}
-.heart{font-size:2.4em;cursor:pointer;animation:hb 1.6s infinite}@keyframes hb{50%{scale:1.15}}
+.heart{color:#fff;font-size:2.4em;cursor:pointer;animation:hb 1.6s infinite}@keyframes hb{50%{scale:1.15}}
 .glow{text-shadow:0 0 18px #e4e5e766}
 .para{display:grid;gap:1em;text-align:left;max-width:24em}.para p{max-width:none}
 .spec{list-style:none;text-align:left;font-size:.85em;display:grid;gap:.4em;max-width:24em;border-top:1px solid #e4e5e755;padding-top:1em}.spec b{font:600 1em 'Cormorant Garamond';letter-spacing:.15em;text-transform:uppercase}
@@ -86,7 +86,7 @@ p{line-height:1.6;max-width:24em;font-size:.9em}
 
 <section class="slide" id="s5"><span class="tag">6/6</span><button class="bk back">←</button>
  <div class="ask"><span class="sc">One last thing, Venezuela...</span>
- <div class="q">Okay, so here's my pitch: I'm already your biggest fan, so how would you feel about <span class="pill">making it official</span> and being my girlfriend?</div>
+ <div class="q">Okay, so here's my pitch: I'm already your biggest fan, so how would you feel about <span class="pill">making it official</span> and being my boyfriend?</div>
  <span class="cap">Sign below to accept</span>
  <div class="pad"><canvas id="sg"></canvas><span>Venezuela</span></div>
  <div class="row"><button class="btn ghost" id="clr">CLEAR</button><button class="btn" id="seal" disabled>SIGN &amp; SEAL IT ♡</button></div></div>
@@ -103,7 +103,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 /* sparkles + confetti */
 const cv=$('#cv'),cx=cv.getContext('2d');let P=[],run=0;const rs=()=>{cv.width=innerWidth;cv.height=innerHeight};rs();addEventListener('resize',rs);
 function add(x,y,k,v,ch){for(let i=0;i<k;i++){const a=Math.random()*6.28,s=Math.random()*v+2;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-v/3,r:0,c:ch[Math.random()*ch.length|0],col:['#e4e5e7','#c3c6cb','#fff','#9a9ea5'][Math.random()*4|0],l:100+Math.random()*50,s:10+Math.random()*14})}if(!run){run=1;lp()}}
-function lp(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.vx*=.99;p.l--;p.r+=.1;cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.col;cx.font=p.s+'px serif';cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillText(p.c,0,0);cx.restore()});P.length?requestAnimationFrame(lp):(run=0,cx.clearRect(0,0,cv.width,cv.height))}
+function lp(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0);P.forEach(p=>{if(p.c==='♥')p.col='#fff';p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.vx*=.99;p.l--;p.r+=.1;cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.col;cx.font=p.s+'px serif';cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillText(p.c,0,0);cx.restore()});P.length?requestAnimationFrame(lp):(run=0,cx.clearRect(0,0,cv.width,cv.height))}
 addEventListener('pointerdown',e=>{if(!e.target.closest('button,canvas'))add(e.clientX,e.clientY,7,4,['✦','♥','·'])});
 let lt=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||Date.now()-lt<80)return;lt=Date.now();const s=document.createElement('span');s.className='sp';s.textContent=Math.random()>.5?'✦':'♥';s.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;font-size:${8+Math.random()*9}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),800)});
 const HT=['Hello, you.','Still here. Still nervous.','Keep going, it gets better.','Good taste, tapping hearts.'];$('#ht').onclick=e=>{toast(HT[Math.random()*4|0]);add(e.clientX,e.clientY,14,6,['♥','✦'])};
